@@ -1,18 +1,20 @@
+```html
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LENS & FRAME | Mắt Kính Thời Trang & Khúc Xạ Cao Cấp</title>
+    <title>LENS & FRAME | Kính Mắt Thời Trang & Khúc Xạ Tiêu Chuẩn Quốc Tế</title>
+    
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display cho vẻ đẹp sang trọng -->
+    
+    <!-- Google Fonts: Playfair Display & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     
+    <!-- Cấu hình Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -49,127 +51,143 @@
 </head>
 <body class="bg-cream-50 text-charcoal-900 font-sans antialiased selection:bg-moss-700 selection:text-white">
 
-    <!-- ==================== 1. HEADER / NAVBAR ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream-50/90 backdrop-blur-md border-b border-stone-200/80">
+    <!-- ==================== 1. STICKY HEADER / NAVBAR ==================== -->
+    <header id="navbar" class="sticky top-0 left-0 right-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logo -->
-                <a href="#home" class="flex items-center gap-2.5 group">
-                    <div class="w-9 h-9 rounded-full bg-charcoal-900 text-cream-50 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <i data-lucide="glasses" class="w-5 h-5 text-bronze-400"></i>
+                <!-- Logo Thương Hiệu (Inline SVG sắc nét, không phụ thuộc thư viện ngoài) -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-charcoal-900 text-cream-50 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-sm">
+                        <svg class="w-5 h-5 text-bronze-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="15" r="4"/>
+                            <circle cx="18" cy="15" r="4"/>
+                            <path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
+                            <path d="M2.5 13 5 7c.7-1.3 1.4-2 3-2"/>
+                            <path d="M21.5 13 19 7c-.7-1.3-1.5-2-3-2"/>
+                        </svg>
                     </div>
                     <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-charcoal-900">
                         LENS <span class="text-bronze-500 font-normal">&</span> FRAME
                     </span>
                 </a>
 
-                <!-- Desktop Navigation -->
+                <!-- Desktop Navigation Menu -->
                 <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Trang chủ</a>
                     <a href="#collection" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Bộ sưu tập</a>
-                    <a href="#services" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Dịch vụ</a>
-                    <a href="#booking" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Đặt lịch đo mắt</a>
+                    <a href="#technology" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Công nghệ tròng</a>
+                    <a href="#booking" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Đo mắt miễn phí</a>
                     <a href="#about" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Về chúng tôi</a>
-                    <a href="#contact" class="text-sm font-medium text-stone-600 hover:text-charcoal-900 transition-colors">Liên hệ</a>
                 </nav>
 
-                <!-- Cart & Mobile Menu Actions -->
-                <div class="flex items-center gap-3">
-                    <!-- Nút Giỏ hàng -->
-                    <button onclick="toggleCart(true)" aria-label="Mở giỏ hàng" class="relative p-2.5 rounded-full hover:bg-cream-200/70 transition-colors text-charcoal-900">
-                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-                        <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-moss-700 text-white text-[11px] font-semibold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform scale-100">
+                <!-- Action Icons: Quick Search, Cart, Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Nút Tìm kiếm nhanh -->
+                    <button type="button" onclick="focusQuickSearch()" aria-label="Tìm kiếm nhanh" class="p-2.5 rounded-full hover:bg-cream-200/80 text-charcoal-900 transition-colors" title="Tìm kiếm sản phẩm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </button>
+
+                    <!-- Nút Giỏ hàng với Huy hiệu đếm số lượng -->
+                    <button type="button" onclick="openCartDrawer()" aria-label="Mở giỏ hàng" class="relative p-2.5 rounded-full hover:bg-cream-200/80 text-charcoal-900 transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-moss-700 text-white text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-sm transition-transform duration-200">
                             0
                         </span>
                     </button>
 
                     <!-- Nút Mobile Menu -->
-                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-full hover:bg-cream-200/70 transition-colors text-charcoal-900">
-                        <i id="mobile-menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Mở menu" class="md:hidden p-2.5 rounded-full hover:bg-cream-200/80 text-charcoal-900 transition-colors">
+                        <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                        <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                        </svg>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-stone-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
-            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Trang chủ</a>
-            <a href="#collection" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Bộ sưu tập</a>
-            <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Dịch vụ</a>
-            <a href="#booking" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Đặt lịch đo mắt</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Về chúng tôi</a>
-            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Liên hệ</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-stone-200 px-4 pt-2 pb-6 space-y-1.5 shadow-xl">
+            <a href="#collection" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Bộ sưu tập</a>
+            <a href="#technology" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Công nghệ tròng</a>
+            <a href="#booking" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Đo mắt miễn phí</a>
+            <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-charcoal-900 hover:bg-cream-100">Về chúng tôi</a>
         </div>
     </header>
 
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+    <!-- ==================== 2. HERO BANNER SECTION ==================== -->
+    <section id="top" class="pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <!-- Left Content -->
                 <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 border border-stone-300/60 text-xs font-medium uppercase tracking-wider text-moss-700">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-stone-300/70 text-xs font-semibold uppercase tracking-wider text-moss-700">
                         <span class="w-2 h-2 rounded-full bg-bronze-500"></span>
-                        Bộ Sưu Tập Thu Đông 2026
+                        Tinh Hoa Chế Tác Thủ Công 2026
                     </div>
                     
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] text-charcoal-900">
-                        Định Hình Phong Cách <br class="hidden sm:inline" />
-                        <span class="italic font-normal text-moss-700">Tầm Nhìn Tinh Tế</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.14] text-charcoal-900">
+                        Khung Kính Thanh Lịch, <br class="hidden sm:inline" />
+                        <span class="italic font-normal text-moss-700">Tầm Nhìn Chuẩn Xác</span>
                     </h1>
                     
                     <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Sự giao thoa giữa nghệ thuật chế tác gọng kính thủ công từ Titanium Nhật Bản, Acetate Ý cao cấp cùng công nghệ tròng kính bảo vệ thị lực chuẩn y khoa.
+                        Sự kết hợp hoàn mỹ giữa gọng Beta-Titanium siêu nhẹ Nhật Bản, Acetate Ý thủ công và công nghệ tròng kính lọc ánh sáng xanh, bảo vệ toàn diện đôi mắt bạn.
                     </p>
                     
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                         <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-charcoal-900 text-cream-50 font-medium text-sm tracking-wide hover:bg-moss-700 transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2">
-                            Khám phá ngay
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            Khám phá bộ sưu tập
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
-                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border border-charcoal-900/30 text-charcoal-900 font-medium text-sm tracking-wide hover:border-charcoal-900 hover:bg-cream-100 transition-all duration-300 flex items-center justify-center gap-2">
-                            <i data-lucide="calendar" class="w-4 h-4 text-bronze-600"></i>
+                        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-charcoal-900/25 text-charcoal-900 font-medium text-sm tracking-wide hover:border-charcoal-900 hover:bg-cream-100 transition-all duration-300 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-bronze-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                             Đặt lịch đo mắt
                         </a>
                     </div>
 
-                    <!-- Mini Stats -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-md mx-auto lg:mx-0">
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/90 max-w-md mx-auto lg:mx-0">
                         <div>
-                            <p class="font-serif text-2xl font-bold text-charcoal-900">100%</p>
-                            <p class="text-xs text-stone-500 mt-0.5">Tròng chính hãng</p>
+                            <p class="font-serif text-2xl font-bold text-charcoal-900">12 Bước</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Đo khúc xạ chuẩn quốc tế</p>
                         </div>
                         <div>
-                            <p class="font-serif text-2xl font-bold text-charcoal-900">15.000+</p>
-                            <p class="text-xs text-stone-500 mt-0.5">Khách hàng tin chọn</p>
+                            <p class="font-serif text-2xl font-bold text-charcoal-900">12 Tháng</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Bảo hành toàn diện</p>
                         </div>
                         <div>
-                            <p class="font-serif text-2xl font-bold text-charcoal-900">30 Ngày</p>
-                            <p class="text-xs text-stone-500 mt-0.5">Đổi trả linh hoạt</p>
+                            <p class="font-serif text-2xl font-bold text-charcoal-900">Free Ship</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Đơn từ 1.000.000đ</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Hero Image -->
+                <!-- Right Hero Image with Reliable Fallback -->
                 <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.3] bg-cream-200">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.2] bg-cream-200 border border-stone-200/70">
                         <img 
                             src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1200&q=85" 
-                            onerror="this.src='https://placehold.co/800x850/EFE8D8/27272A?text=LENS+%26+FRAME'"
-                            alt="Bộ sưu tập mắt kính thời trang cao cấp" 
+                            onerror="handleImageError(this, 'LENS & FRAME 2026')"
+                            alt="Bộ sưu tập kính mắt cao cấp LENS & FRAME" 
                             class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
                         >
-                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/40 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 via-transparent to-transparent pointer-events-none"></div>
                         
-                        <!-- Floating Glass Card -->
-                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-cream-50/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/60 max-w-xs">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-full bg-moss-700/10 text-moss-700 flex items-center justify-center shrink-0">
-                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-cream-50/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/70 max-w-xs">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-moss-700 text-cream-50 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-bronze-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
                                 </div>
                                 <div>
-                                    <p class="text-xs font-semibold text-charcoal-900">Đo Khúc Xạ Tiêu Chuẩn Quốc Tế</p>
-                                    <p class="text-[11px] text-stone-500 mt-0.5">Miễn phí 100% cùng chuyên gia nhãn khoa</p>
+                                    <p class="text-xs font-bold text-charcoal-900">Ưu đãi khách hàng mới</p>
+                                    <p class="text-[11px] text-stone-600 mt-0.5">Nhập mã <span class="font-mono font-bold text-moss-700">KINH10</span> giảm ngay 10%</p>
                                 </div>
                             </div>
                         </div>
@@ -179,130 +197,83 @@
         </div>
     </section>
 
-    <!-- ==================== 6. DỊCH VỤ & CAM KẾT (SERVICES STRIP) ==================== -->
-    <section id="services" class="py-12 bg-cream-100 border-y border-stone-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                <!-- Item 1 -->
-                <div class="bg-cream-50 p-6 rounded-2xl border border-stone-200/60 flex items-start gap-4 transition-all hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-moss-700 text-cream-50 flex items-center justify-center shrink-0">
-                        <i data-lucide="eye" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-charcoal-900 text-base">Đo khám mắt miễn phí</h3>
-                        <p class="text-sm text-stone-500 mt-1 leading-relaxed">Hệ thống máy đo tự động Nhật Bản chính xác từng 0.25 độ.</p>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="bg-cream-50 p-6 rounded-2xl border border-stone-200/60 flex items-start gap-4 transition-all hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-bronze-500 text-white flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-charcoal-900 text-base">Bảo hành 12 tháng</h3>
-                        <p class="text-sm text-stone-500 mt-1 leading-relaxed">Bảo hành trọn đời ve mũi, ốc vít và vệ sinh siêu âm miễn phí.</p>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="bg-cream-50 p-6 rounded-2xl border border-stone-200/60 flex items-start gap-4 transition-all hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-charcoal-900 text-cream-50 flex items-center justify-center shrink-0">
-                        <i data-lucide="refresh-cw" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-charcoal-900 text-base">Đổi trả 30 ngày</h3>
-                        <p class="text-sm text-stone-500 mt-1 leading-relaxed">Hỗ trợ đổi mẫu gọng hoặc tinh chỉnh độ tròng nếu chưa thoải mái.</p>
-                    </div>
-                </div>
-
-                <!-- Item 4 -->
-                <div class="bg-cream-50 p-6 rounded-2xl border border-stone-200/60 flex items-start gap-4 transition-all hover:shadow-md">
-                    <div class="w-12 h-12 rounded-xl bg-moss-700 text-cream-50 flex items-center justify-center shrink-0">
-                        <i data-lucide="sparkles" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-charcoal-900 text-base">Tròng kính chính hãng</h3>
-                        <p class="text-sm text-stone-500 mt-1 leading-relaxed">Đối tác ủy quyền của Essilor (Pháp), Zeiss (Đức) & Hoya (Nhật).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. BỘ LỌC & DANH MỤC SẢN PHẨM ==================== -->
-    <section id="collection" class="py-20 md:py-28">
+    <!-- ==================== 3. BỘ SƯU TẬP SẢN PHẨM (8 MẪU KÍNH) ==================== -->
+    <section id="collection" class="py-20 md:py-24 bg-cream-100/60 border-t border-stone-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-semibold uppercase tracking-widest text-bronze-600">Danh Mục Tuyển Chọn</span>
+                <span class="text-xs font-semibold uppercase tracking-widest text-bronze-600">Tuyển Chọn Độc Quyền</span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 mt-2">Bộ Sưu Tập Mắt Kính</h2>
                 <p class="text-stone-500 mt-3 text-sm sm:text-base">
-                    Khám phá những thiết kế vượt thời gian được chế tác tỉ mỉ cho từng đường nét khuôn mặt người Việt.
+                    8 thiết kế biểu tượng được tinh chỉnh tỷ lệ riêng cho cấu trúc khuôn mặt Á Đông, mang lại sự thoải mái suốt cả ngày.
                 </p>
             </div>
 
-            <!-- Filter & Search Bar -->
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-cream-100/80 p-3 sm:p-4 rounded-2xl border border-stone-200/70">
-                <!-- Category Tabs -->
+            <!-- Filter Tabs & Real-time Search Bar -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white p-3.5 sm:p-4 rounded-2xl border border-stone-200/80 shadow-xs">
+                <!-- Category Filter Buttons -->
                 <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
-                    <button data-category="all" onclick="setCategory('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-charcoal-900 text-cream-50 shadow-sm">
-                        Tất cả
+                    <button type="button" data-category="all" onclick="filterByCategory('all')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-charcoal-900 text-cream-50 shadow-xs">
+                        Tất cả (8)
                     </button>
-                    <button data-category="sunglasses" onclick="setCategory('sunglasses')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-200/70">
+                    <button type="button" data-category="sunglasses" onclick="filterByCategory('sunglasses')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-100">
                         Kính mát
                     </button>
-                    <button data-category="optical" onclick="setCategory('optical')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-200/70">
+                    <button type="button" data-category="optical" onclick="filterByCategory('optical')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-100">
                         Kính cận
                     </button>
-                    <button data-category="bluelight" onclick="setCategory('bluelight')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-200/70">
+                    <button type="button" data-category="bluelight" onclick="filterByCategory('bluelight')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:bg-cream-100">
                         Chống ánh sáng xanh
                     </button>
                 </div>
 
-                <!-- Search Input -->
-                <div class="relative w-full md:w-72">
-                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <!-- Real-time Search Input -->
+                <div class="relative w-full md:w-80">
+                    <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                     <input 
                         type="text" 
                         id="search-input" 
-                        oninput="handleSearch(this.value)"
-                        placeholder="Tìm kiếm tên kính, kiểu dáng..." 
-                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 border border-stone-200 text-sm text-charcoal-900 placeholder-stone-400 focus:outline-none focus:border-moss-700 focus:ring-1 focus:ring-moss-700 transition-all"
+                        oninput="filterBySearch(this.value)"
+                        placeholder="Tìm theo tên kính (VD: Aurelia, Aviator...)" 
+                        class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-cream-50 border border-stone-200 text-sm text-charcoal-900 placeholder-stone-400 focus:outline-none focus:border-moss-700 focus:ring-1 focus:ring-moss-700 transition-all"
                     >
+                    <button type="button" id="clear-search-btn" onclick="clearSearchInput()" aria-label="Xóa tìm kiếm" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal-900">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
                 </div>
             </div>
 
-            <!-- Products Grid (9 Sản phẩm mẫu) -->
-            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Nội dung sản phẩm sẽ được render bằng JavaScript -->
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+                <!-- Render tự động bởi JS -->
             </div>
 
-            <!-- Empty State khi không tìm thấy sản phẩm -->
-            <div id="empty-products" class="hidden text-center py-16">
-                <div class="w-16 h-16 rounded-full bg-cream-200 text-stone-500 flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="search-x" class="w-8 h-8"></i>
+            <!-- Empty Search Result -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200/70">
+                <div class="w-16 h-16 rounded-full bg-cream-200/80 text-stone-500 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 8 6 6"/><path d="m14 8-6 6"/></svg>
                 </div>
-                <h3 class="font-serif text-xl font-semibold text-charcoal-900">Không tìm thấy mẫu kính phù hợp</h3>
-                <p class="text-stone-500 text-sm mt-1">Vui lòng thử từ khóa khác hoặc đặt lại bộ lọc danh mục.</p>
-                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-charcoal-900 text-white text-sm font-medium hover:bg-moss-700 transition-colors">
-                    Xem tất cả sản phẩm
+                <h3 class="font-serif text-xl font-bold text-charcoal-900">Không tìm thấy mẫu kính phù hợp</h3>
+                <p class="text-stone-500 text-sm mt-1">Thử tìm với từ khóa khác hoặc xem toàn bộ 8 thiết kế của chúng tôi.</p>
+                <button type="button" onclick="resetAllFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-charcoal-900 text-cream-50 text-sm font-medium hover:bg-moss-700 transition-colors">
+                    Hiển thị tất cả sản phẩm
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 7. ĐẶT LỊCH ĐO MẮT MIỄN PHÍ ==================== -->
-    <section id="booking" class="py-20 bg-moss-800 text-cream-50 relative overflow-hidden">
-        <!-- Decorative circles -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-moss-700/40 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-bronze-500/10 blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Info -->
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-bronze-400 text-xs font-semibold uppercase tracking-wider">
-                        Dịch Vụ Nhãn Khoa Chuyên Sâu
-                    </span>
-                    <h2 class="font-seri
+    <!-- ==================== 6. CÔNG NGHỆ TRÒNG KÍNH & QUY TRÌNH 3 BƯỚC ==================== -->
+    <section id="technology" class="py-20 md:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Phần A: Công nghệ tròng kính -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-bronze-600">Quang Học Tiên Tiến</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 leading-tight">
+                        Công Nghệ Tròng Kính Bảo Vệ Thị Lực Đa Tầng
+                    </h2>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        Hợp tác trực tiếp cùng các phòng thí nghiệm quang học hàng đầu từ Pháp và Nhật Bản, mỗi cặp tròng kính tại LENS & FRAME đều được phủ 7 lớp bảo vệ chuyên biệt.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#booking" class="inline-flex items-cent
