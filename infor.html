@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Namecard | Dark Luxury Digital Business Card</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Be Vietnam Pro & Inter (Nét thanh mảnh 200, 300, 400, 500 - Không Italic, không Bold nặng) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;300;400;500&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050505',
+                        obsidian: '#0B0B0D',
+                        platinum: '#E5E7EB',
+                        silver: '#9CA3AF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Thiết lập nền đen sâu & ánh sáng môi trường tinh tế */
+        body {
+            background-color: #050505;
+            color: #F3F4F6;
+            font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+            font-weight: 300;
+            font-style: normal;
+            overflow-x: hidden;
+        }
+
+        /* Đảm bảo không dùng chữ in nghiêng hay in đậm nặng */
+        * {
+            font-style: normal !important;
+        }
+
+        /* Hiệu ứng viền bạch kim siêu mảnh & Bento Spotlight theo con trỏ chuột */
+        .bento-card {
+            position: relative;
+            background: rgba(14, 14, 17, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.35s ease, transform 0.25s ease;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                420px circle at var(--mouse-x) var(--mouse-y),
+                rgba(255, 255, 255, 0.28),
+                rgba(255, 255, 255, 0.03) 45%,
+                transparent 75%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .bento-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                380px circle at var(--mouse-x) var(--mouse-y),
+                rgba(255, 255, 255, 0.045),
+                transparent 70%
+            );
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .bento-card:hover::before,
+        .bento-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Thẻ định danh chính với 3D Tilt mượt mà */
+        .hero-tilt-wrapper {
+            perspective: 1200px;
+        }
+
+        .hero-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            background: linear-gradient(145deg, rgba(22, 22, 26, 0.85) 0%, rgba(9, 9, 11, 0.92) 100%);
+            box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.95), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Ánh kim loại chạy ngang siêu mảnh */
+        .platinum-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+        }
+
+        /* Thanh cuộn tối giản */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-white/20 selection:text-white">
+
+    <!-- Ánh sáng môi trường nền đơn sắc tinh tế -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full bg-white/[0.03] blur-[130px]"></div>
+        <div class="absolute bottom-0 right-0 w-[450px] h-[450px] rounded-full bg-zinc-400/[0.02] blur-[140px]"></div>
+    </div>
+
+    <!-- ==================== THANH CÔNG CỤ TRÊN CÙNG (MINIMAL TOP BAR) ==================== -->
+    <header class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 text-xs tracking-[0.22em] uppercase text-zinc-400 font-light">
+            <span class="w-1.5 h-1.5 rounded-full bg-zinc-300"></span>
+            <span id="top-brand-code">DIGITAL IDENTITY • NFC / QR</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Nút Mở Mã QR Thẻ -->
+            <button type="button" onclick="openShareQrModal()" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-light text-zinc-200 tracking-wide transition-all flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M18 18h3v3h-3z"/><path d="M14 20h2"/><path d="M20 14v2"/>
+                </svg>
+                <span>Mã QR Thẻ</span>
+            </button>
+
+            <!-- Nút Tùy Chỉnh Thẻ (Customize / Edit Card) -->
+            <button type="button" onclick="openEditModal()" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-light text-zinc-200 tracking-wide transition-all flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                <span>Tùy chỉnh</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH: BENTO GRID DARK LUXURY ==================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-4">
+
+        <!-- 1. THẺ ĐỊNH DANH CÁ NHÂN CHÍNH (3D TILT HERO CARD) -->
+        <div class="hero-tilt-wrapper">
+            <section id="hero-card" class="bento-card hero-card rounded-3xl p-6 sm:p-9 lg:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-7">
+                    <!-- Avatar Tối Giản & Thông Tin Định Danh -->
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+                        <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border border-white/15 bg-zinc-900 shrink-0 shadow-inner">
+                            <img id="card-avatar" src="" alt="Avatar" onerror="handleAvatarFallback(this)" class="w-full h-full object-cover grayscale contrast-110">
+                            <div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none"></div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Trạng thái sẵn sàng kết nối với chấm pulse tinh tế -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400/90"></span>
+                                </span>
+                                <span id="card-status" class="text-[11px] font-light tracking-wider text-zinc-300">Sẵn sàng kết nối & hợp tác</span>
+                            </div>
+
+                            <h1 id="card-name" class="text-2xl sm:text-3xl lg:text-[34px] font-light tracking-tight text-white leading-tight">
+                                Trần Minh Khôi
+                            </h1>
+
+                            <p id="card-role" class="text-sm sm:text-base font-light text-zinc-400 tracking-wide">
+                                Giám đốc Sáng tạo & Kiến trúc Trải nghiệm Số
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Vị trí địa lý & Giờ địa phương thời gian thực -->
+                    <div class="md:text-right flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2 pt-4 md:pt-0 border-t md:border-t-0 border-white/[0.07]">
+                        <div class="flex items-center gap-1.5 text-xs font-light text-zinc-400">
+                            <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span id="card-location">TP. Hồ Chí Minh, Việt Nam</span>
+                        </div>
+                        <div class="text-xs font-light text-zinc-300 tracking-widest tabular-nums bg-white/[0.03] px-3 py-1 rounded-full border border-white/[0.06]">
+                            <span id="local-time">--:--:--</span> <span class="text-zinc-500">GMT+7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giới thiệu ngắn gọn -->
+                <p id="card-bio" class="mt-6 text-sm font-light text-zinc-400 leading-relaxed max-w-2xl">
+                    Tập trung vào thiết kế sản phẩm số tối giản, hệ thống nhận diện thương hiệu cao cấp và giải pháp công nghệ tài chính thế hệ mới.
+                </p>
+
+                <div class="platinum-line my-6"></div>
+
+                <!-- 2. HÀNH ĐỘNG KẾT NỐI NHANH MỘT CHẠM & LƯU DANH BẠ (.VCF) -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <!-- Nút Lưu Danh Bạ vCard (.vcf) Nổi Bật -->
+                    <button type="button" onclick="downloadVCard()" class="col-span-2 sm:col-span-2 py-3 px-4 rounded-2xl bg-white text-void hover:bg-zinc-200 text-xs sm:text-sm font-normal tracking-wide transition-all flex items-center justify-center gap-2 shadow-lg shadow-white/5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                            <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+                        </svg>
+                        <span>Lưu Danh Bạ (.vcf)</span>
+                    </button>
+
+                    <!-- Gọi điện thoại -->
+                    <a id="action-call" href="tel:0909888999" class="py-3 px-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-light text-zinc-200 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <span>Gọi điện</span>
+                    </a>
+
+                    <!-- Gửi Email -->
+                    <a id="action-email" href="mailto:khoi.tran@atelier.vn" class="py-3 px-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-light text-zinc-200 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <span>Email</span>
+                    </a>
+
+                    <!-- Nhắn tin Zalo / Telegram -->
+                    <a id="action-chat" href="https://zalo.me/0909888999" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-1 py-3 px-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-xs font-light text-zinc-200 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span id="action-chat-label">Zalo</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. BENTO GRID: CHUYÊN MÔN, DỰ ÁN NỔI BẬT & CHUYỂN KHOẢN NHANH VIETQR -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+            <!-- Ô BENTO 1: LĨNH VỰC HOẠT ĐỘNG & KỸ NĂNG CỐT LÕI (7 CỘT) -->
+            <section class="bento-card md:col-span-7 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-light">01 • Chuyên môn cốt lõi</span>
+                        <span id="card-company" class="text-xs font-light text-zinc-400">Atelier Digital Studio</span>
+                    </div>
+
+                    <div id="skills-container" class="flex flex-wrap gap-2">
+                        <!-- Render tags chuyên môn bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Thông tin liên hệ trực tiếp dạng danh sách tinh gọn -->
+                <div class="pt-4 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-light">
+                    <button type="button" onclick="copyText(cardData.phone, 'Đã sao chép số điện thoại')" class="group flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] text-left transition-all">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Điện thoại trực tiếp</span>
+                            <span id="display-phone" class="text-zinc-200 tracking-wide mt-0.5 block">0909 888 999</span>
+                        </div>
+                        <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    </button>
+
+                    <button type="button" onclick="copyText(cardData.email, 'Đã sao chép địa chỉ Email')" class="group flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] text-left transition-all">
+                        <div class="min-w-0 pr-2">
+                            <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Thư điện tử</span>
+                            <span id="display-email" class="text-zinc-200 tracking-wide mt-0.5 block truncate">khoi.tran@atelier.vn</span>
+                        </div>
+                        <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Ô BENTO 2: CHUYỂN KHOẢN NGÂN HÀNG NHANH & VIETQR TỰ ĐỘNG (5 CỘT) -->
+            <section class="bento-card md:col-span-5 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-light">02 • Thanh toán nhanh</span>
+                    <span class="text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-white/[0.05] text-zinc-300 border border-white/10">VietQR</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Khung Mã VietQR Tự Động -->
+                    <div onclick="openVietQrModal()" title="Nhấn để phóng to mã VietQR" class="cursor-pointer w-24 h-24 rounded-2xl bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden border border-white/20 hover:scale-105 transition-transform">
+                        <img id="vietqr-thumb" src="" alt="Mã VietQR" onerror="handleQrFallback(this)" class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="min-w-0 space-y-1">
+                        <p id="bank-name-display" class="text-xs font-normal text-zinc-200 tracking-wide truncate">TECHCOMBANK</p>
+                        <p id="bank-holder-display" class="text-[11px] font-light text-zinc-400 uppercase truncate">TRAN MINH KHOI</p>
+                        <p id="bank-account-display" class="text-sm sm:text-base font-light text-white tracking-widest tabular-nums pt-0.5">1903 8888 6868</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="copyBankAccount()" class="py-2.5 px-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/10 text-xs font-light text-zinc-200 transition-all flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span>Sao chép STK</span>
+                    </button>
+                    <button type="button" onclick="openVietQrModal()" class="py-2.5 px-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] border border-white/10 text-xs font-light text-zinc-300 transition-all flex items-center justify-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                  
